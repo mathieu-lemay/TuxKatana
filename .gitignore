@@ -1,13 +1,25 @@
-.*.swp
-.*.swo
-test*
-tmp/
-__pycache__
-sysex.log
-tuxkatana.log
-grep
-.vim/
-mry_dump/
-presets/
-back/
-.venv/
+# Python-generated files
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Env
+.env
+.envrc
+.env.*
+
+# Tools
+.coverage*
+.mypy_cache
+.pytest_cache
+.ruff_cache
+
+# IDE files
+.idea
+.vscode
+
+# Log files
+*.log
