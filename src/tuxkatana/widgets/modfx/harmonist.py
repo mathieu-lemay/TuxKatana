@@ -1,4 +1,5 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GObject
 
@@ -6,15 +7,18 @@ from tuxkatana.widgets.box_inner import BoxInner
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
 
 from tuxkatana.lib.effect import Effect
 from tuxkatana.lib.set_mapping import add_properties
 
+
 @add_properties()
 class Harmonist(Effect, Gtk.Box):
-    ha_harmony      = GObject.Property(type=str)
-    ha_pred_lvl     = GObject.Property(type=float, default=0.0)
+    ha_harmony = GObject.Property(type=str)
+    ha_pred_lvl = GObject.Property(type=float, default=0.0)
+
     # tmp_sw       = GObject.Property(type=bool, default=False)
     # pw_type         = GObject.Property(type=str)
     # pw_type_idx     = GObject.Property(type=int, default=0)
@@ -25,7 +29,7 @@ class Harmonist(Effect, Gtk.Box):
         self.parent_prefix = pprefx
 
         box_ha = BoxInner("TODO")
-        label = Gtk.Label(label='TODO')
+        label = Gtk.Label(label="TODO")
         box_ha.append(label)
         self.append(box_ha)
 

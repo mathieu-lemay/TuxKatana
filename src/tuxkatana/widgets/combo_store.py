@@ -1,4 +1,5 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GObject
 
@@ -6,14 +7,16 @@ from tuxkatana.lib.midi_bytes import MIDIBytes
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
+
 
 class ComboStore(Gtk.ComboBox):
     def __init__(self, parent, store_list, bind_prop):
         super().__init__()
         self.parent = parent
-        self.prop_idx = bind_prop.replace('_', '-')
-        self.prop = self.prop_idx.replace('-idx','')
+        self.prop_idx = bind_prop.replace("_", "-")
+        self.prop = self.prop_idx.replace("-idx", "")
         self.list_store = list(store_list.inverse)
         self.store = Gtk.ListStore(int, str, str)
         self.set_model(self.store)
@@ -22,20 +25,21 @@ class ComboStore(Gtk.ComboBox):
         self.add_attribute(renderer, "text", 1)
 
         for i, (name, code) in enumerate(store_list.items()):
-            if not any(row[1] == name \
-                    and row[2] == code for row in self.store):
+            if not any(row[1] == name and row[2] == code for row in self.store):
                 self.store.append([i, name, code])
 
         parent.bind_property(
-            self.prop_idx, self, "active",
-            GObject.BindingFlags.SYNC_CREATE |
-            GObject.BindingFlags.BIDIRECTIONAL)
+            self.prop_idx,
+            self,
+            "active",
+            GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.BIDIRECTIONAL,
+        )
 
-        self.type_id = self.parent.connect("notify::" + self.prop,
-                           self.on_type_change)
+        self.type_id = self.parent.connect("notify::" + self.prop, self.on_type_change)
+
     def on_type_change(self, obj, pspec):
         name = pspec.name
-        prop = name.replace('-', '_')
+        prop = name.replace("-", "_")
         val = obj.get_property(prop)
         idx = self.list_store.index(val)
         current = self.parent.get_property(self.prop_idx)
@@ -45,7 +49,7 @@ class ComboStore(Gtk.ComboBox):
     def on_idx_change(self, combo):
         idx = combo.get_active()
         val = list(self.parent.types.inverse)[idx]
-        pprop = self.prop.replace('_idx', '')
+        pprop = self.prop.replace("_idx", "")
         current = str(MIDIBytes(self.parent.get_property(pprop)))
         if val != current:
             addr = self.parent.mapping[pprop]

@@ -4,14 +4,17 @@ from .midi_bytes import Address, MIDIBytes
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
+
 
 class Memory(GObject.GObject):
     __gsignals__ = {
         "mry-loaded": (GObject.SignalFlags.RUN_FIRST, None, ()),
-        #"channel-changed": (GObject.SIGNAL_RUN_FIRST, None, (int,)),
+        # "channel-changed": (GObject.SIGNAL_RUN_FIRST, None, (int,)),
         "address-changed": (GObject.SIGNAL_RUN_FIRST, None, (object, object)),
     }
+
     def __init__(self, mry_start):
         super().__init__()
         self._timer_id = None
@@ -40,8 +43,8 @@ class Memory(GObject.GObject):
 
     def add_block(self, Addr_start, data):
         # log.debug(f"{self.Addr_start} / {Addr_start}:\
-                # {len(data.bytes)} {self.Addr_start+len(self.memory)}")
-        if Addr_start == Address('60 00 00 00'):
+        # {len(data.bytes)} {self.Addr_start+len(self.memory)}")
+        if Addr_start == Address("60 00 00 00"):
             self.memory = MIDIBytes()
 
         if self._timer_id:
@@ -49,7 +52,6 @@ class Memory(GObject.GObject):
         self._timer_id = GLib.timeout_add(500, self._on_timeout)
 
         if Addr_start == self.Addr_start:
-
             self.loading = True
             self.memory += data
             self.base_addr = Addr_start[:]
@@ -59,7 +61,7 @@ class Memory(GObject.GObject):
 
         if Addr_start > Addr_next:
             diff = Addr_next - Addr_start
-            self.memory += MIDIBytes('00', diff)
+            self.memory += MIDIBytes("00", diff)
             # log.debug(f"{diff=} -> {len(self.memory)=}")
             self.memory += data
             # log.debug(f"{len(self.memory)=}")
@@ -69,18 +71,18 @@ class Memory(GObject.GObject):
             raise ValueError(f"Mry calculation Error: {Addr_start=} {Addr_next=}")
         # log.debug(f"End Addr: {self.Addr_start+len(self.memory)}")
 
-    def read(self, Addr, size=1, dump = False):
+    def read(self, Addr, size=1, dump=False):
         if not len(self.memory):
             raise RuntimeError("Empty Memory")
         offset = Addr - self.Addr_start
-        data = self.memory[offset:offset+size]
+        data = self.memory[offset : offset + size]
         return MIDIBytes(data)
 
     def write(self, Addr, data):
         # log.debug(f"{Addr} {data}")
         if not len(self.memory):
             raise RuntimeError("Empty Memory")
-        if Addr == Address('00 01 00 00'):
+        if Addr == Address("00 01 00 00"):
             return
         offset = Addr - self.Addr_start
         size = offset + len(data)
@@ -95,7 +97,7 @@ class Memory(GObject.GObject):
         log.info(f"✅ Memory saved to {filename}")
 
     def get_actual_preset(self):
-        mry_bytes=self.read(Address('60 00 00 00'), 16)
+        mry_bytes = self.read(Address("60 00 00 00"), 16)
         return mry_bytes.to_chars()
 
     def _on_timeout(self):

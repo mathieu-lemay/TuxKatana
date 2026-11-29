@@ -14,3 +14,8 @@ repos:
     hooks:
       - id: poetry-check
         args: ["--lock"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-format

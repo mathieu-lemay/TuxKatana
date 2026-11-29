@@ -1,15 +1,19 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GObject#, GLib, Gdk
+from gi.repository import Gtk, GObject  # , GLib, Gdk
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
 
-dots = [ "⚫", "🟢", "🔴", "🟡" ]
+dots = ["⚫", "🟢", "🔴", "🟡"]
+
 
 class Toggle(Gtk.ToggleButton):
     status = GObject.Property(type=int, default=0)
+
     def __init__(self, label, data=None, status_id=2):
         super().__init__()
         self.name = label
@@ -19,7 +23,8 @@ class Toggle(Gtk.ToggleButton):
         self.set_label(self.label_off)
         self.bind_property(
             "active",
-            self, "label",
+            self,
+            "label",
             GObject.BindingFlags.SYNC_CREATE,
             transform_to=self._active_to_label,
         )
@@ -29,8 +34,8 @@ class Toggle(Gtk.ToggleButton):
 
         if data:
             self.data = data
-            self.midi_type = data.split(':')[0].lower()
-        self.connect('notify::status', self.on_status_changed)
+            self.midi_type = data.split(":")[0].lower()
+        self.connect("notify::status", self.on_status_changed)
 
     def _active_to_label(self, binding, active: bool):
         return self.label_on if active else self.label_off
@@ -39,15 +44,15 @@ class Toggle(Gtk.ToggleButton):
         self.set_status_id(self.status)
 
     def set_status_id(self, status_id):
-        #log.debug(f"{self.name}: {status_id=}")
-        self.status_id=status_id
-        self.label_on = dots[status_id]+ "  " + self.name
+        # log.debug(f"{self.name}: {status_id=}")
+        self.status_id = status_id
+        self.label_on = dots[status_id] + "  " + self.name
         self.set_label(self._active_to_label(self, self.get_active()))
         active = True if status_id else False
         self.set_active(active)
 
     def set_color(self, color):
-        self.label_on = dots[color]+ "  " + self.name
+        self.label_on = dots[color] + "  " + self.name
         if self.get_active():
             self.set_label(self.label_on)
         else:

@@ -14,12 +14,12 @@ class Config(UserDict):
     def __init__(self, filepath):
         super().__init__()
         self.filepath = filepath
-        with open(filepath, 'r') as f:
+        with open(filepath, "r") as f:
             self.data = yaml.load(f) or {}
 
     def save(self):
         """Réécrit le YAML à partir du dict actuel."""
-        with open(self.filepath, 'w') as f:
+        with open(self.filepath, "w") as f:
             yaml.dump(self.data, f)
 
     def get_int(self, key, default=0):

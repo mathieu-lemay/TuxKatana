@@ -1,4 +1,5 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GObject
 
@@ -11,9 +12,11 @@ from tuxkatana.lib.effect import Effect
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
 
 from tuxkatana.lib.set_mapping import add_properties
+
 
 class ModFx(Effect, Gtk.Box):
     def __init__(self, ctrl):
@@ -23,22 +26,24 @@ class ModFx(Effect, Gtk.Box):
         self.ctrl = ctrl
 
         # log.debug(self.name)
-        banks = {"GREEN":'1', "RED":'2', "YELLOW":'3'}
+        banks = {"GREEN": "1", "RED": "2", "YELLOW": "3"}
         self.bank_select = Bank(self.name, banks)
         self.bank_select.buttons[0].set_status_id(1)
         self.bank_select.buttons[2].set_status_id(3)
         self.append(self.bank_select)
 
         self.bind_property(
-            self.prefix + "bank_sel", self.bank_select, "selected",
-            GObject.BindingFlags.BIDIRECTIONAL |\
-            GObject.BindingFlags.SYNC_CREATE )
+            self.prefix + "bank_sel",
+            self.bank_select,
+            "selected",
+            GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE,
+        )
 
         box_sel = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=3)
-        self.types_list = ComboStore( self, self.types, self.prefix + "type_idx")
+        self.types_list = ComboStore(self, self.types, self.prefix + "type_idx")
         box_sel.append(self.types_list)
 
-        self.vol_lvl = Slider( "Volume", "normal", self, self.prefix+"vol_lvl" )
+        self.vol_lvl = Slider("Volume", "normal", self, self.prefix + "vol_lvl")
         box_sel.append(self.vol_lvl)
         self.append(box_sel)
 
@@ -48,10 +53,12 @@ class ModFx(Effect, Gtk.Box):
 
         self.load_modfx()
 
-        self.connect(f"notify::{self.prefix.replace('_','-')}type-idx", self.on_type_changed)
+        self.connect(
+            f"notify::{self.prefix.replace('_', '-')}type-idx", self.on_type_changed
+        )
 
     def on_type_changed(self, obj, pspec):
-        idx = self.get_property(self.prefix + 'type_idx')
+        idx = self.get_property(self.prefix + "type_idx")
         children = self.get_stack_children(self.stack)
         if 0 <= idx < len(children):
             self.stack.set_visible_child(children[idx])
@@ -73,7 +80,7 @@ class ModFx(Effect, Gtk.Box):
             # log.debug(name)
             exists = any(row[1] == name for row in self.types_list.store)
             if not exists:
-                self.types_list.store.append([i,name, code])
+                self.types_list.store.append([i, name, code])
             i += 1
             box = self.make_ui(name)
             if box:
@@ -104,33 +111,36 @@ class ModFx(Effect, Gtk.Box):
         ui_obj = ui_cls(self.ctrl, self.prefix)
         return ui_obj
 
+
 @add_properties()
 class Mod(ModFx, Gtk.Box):
-    mod_sw       = GObject.Property(type=bool, default=False)
-    mo_type     = GObject.Property(type=str)
-    mo_type_idx  = GObject.Property(type=int, default=0)
-    mo_type_G   = GObject.Property(type=str)
-    mo_type_R   = GObject.Property(type=str)
-    mo_type_Y   = GObject.Property(type=str)
+    mod_sw = GObject.Property(type=bool, default=False)
+    mo_type = GObject.Property(type=str)
+    mo_type_idx = GObject.Property(type=int, default=0)
+    mo_type_G = GObject.Property(type=str)
+    mo_type_R = GObject.Property(type=str)
+    mo_type_Y = GObject.Property(type=str)
     mo_bank_sel = GObject.Property(type=int, default=0)
-    mo_return   = GObject.Property(type=int, default=0)
-    mo_status   = GObject.Property(type=int, default=0)
-    mo_vol_lvl  = GObject.Property(type=int, default=0)
+    mo_return = GObject.Property(type=int, default=0)
+    mo_status = GObject.Property(type=int, default=0)
+    mo_vol_lvl = GObject.Property(type=int, default=0)
+
     def __init__(self, ctrl):
         super().__init__(ctrl)
+
 
 @add_properties()
 class Fx(ModFx, Gtk.Box):
-    fx_sw       = GObject.Property(type=bool, default=False)
-    fx_type     = GObject.Property(type=str)
-    fx_type_idx  = GObject.Property(type=int, default=0)
-    fx_type_G   = GObject.Property(type=str)
-    fx_type_R   = GObject.Property(type=str)
-    fx_type_Y   = GObject.Property(type=str)
+    fx_sw = GObject.Property(type=bool, default=False)
+    fx_type = GObject.Property(type=str)
+    fx_type_idx = GObject.Property(type=int, default=0)
+    fx_type_G = GObject.Property(type=str)
+    fx_type_R = GObject.Property(type=str)
+    fx_type_Y = GObject.Property(type=str)
     fx_bank_sel = GObject.Property(type=int, default=0)
-    fx_return   = GObject.Property(type=int, default=0)
-    fx_status   = GObject.Property(type=int, default=0)
-    fx_vol_lvl  = GObject.Property(type=int, default=0)
+    fx_return = GObject.Property(type=int, default=0)
+    fx_status = GObject.Property(type=int, default=0)
+    fx_vol_lvl = GObject.Property(type=int, default=0)
+
     def __init__(self, ctrl):
         super().__init__(ctrl)
-

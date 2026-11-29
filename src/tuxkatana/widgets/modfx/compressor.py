@@ -1,4 +1,5 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GObject
 
@@ -8,19 +9,21 @@ from tuxkatana.widgets.combo_store import ComboStore
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
 
 from tuxkatana.lib.effect import Effect
 from tuxkatana.lib.set_mapping import add_properties
 
+
 @add_properties()
 class Compressor(Effect, Gtk.Box):
-    co_type         = GObject.Property(type=str)
-    co_type_idx     = GObject.Property(type=int, default=0)
-    co_sus_lvl      = GObject.Property(type=int, default=0)
-    co_att_lvl      = GObject.Property(type=int, default=0)
-    co_tone_lvl     = GObject.Property(type=int, default=0)
-    co_eff_lvl      = GObject.Property(type=int, default=0)
+    co_type = GObject.Property(type=str)
+    co_type_idx = GObject.Property(type=int, default=0)
+    co_sus_lvl = GObject.Property(type=int, default=0)
+    co_att_lvl = GObject.Property(type=int, default=0)
+    co_tone_lvl = GObject.Property(type=int, default=0)
+    co_eff_lvl = GObject.Property(type=int, default=0)
 
     def __init__(self, ctrl, pprefx=""):
         super().__init__(ctrl, self.mapping, pprefx)
@@ -29,20 +32,20 @@ class Compressor(Effect, Gtk.Box):
         self.parent_prefix = pprefx
 
         box_co = BoxInner("Compressor")
-        self.types_list = ComboStore( self, self.types, 'co_type_idx')
+        self.types_list = ComboStore(self, self.types, "co_type_idx")
         box_co.append(self.types_list)
 
-        self.sus_lvl = Slider( "Sustain", "normal", self, "co_sus_lvl" )
+        self.sus_lvl = Slider("Sustain", "normal", self, "co_sus_lvl")
         box_co.append(self.sus_lvl)
 
-        self.att_lvl = Slider( "Attack", "normal", self, "co_att_lvl" )
+        self.att_lvl = Slider("Attack", "normal", self, "co_att_lvl")
         box_co.append(self.att_lvl)
 
-        self.tone_lvl = Slider( "Tone", "normal", self, "co_tone_lvl" )
+        self.tone_lvl = Slider("Tone", "normal", self, "co_tone_lvl")
         box_co.append(self.tone_lvl)
 
         box_lvl = BoxInner("Level")
-        self.eff_lvl = Slider( "Effect", "normal", self, "co_eff_lvl" )
+        self.eff_lvl = Slider("Effect", "normal", self, "co_eff_lvl")
         box_lvl.append(self.eff_lvl)
 
         self.append(box_co)

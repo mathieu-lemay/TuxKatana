@@ -1,10 +1,12 @@
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
+
 
 class MIDIBytes:
     def __init__(self, mb=None, length: int = None):
-        if mb is None or mb == '':
+        if mb is None or mb == "":
             self.bytes = []
             return
         if isinstance(mb, int):
@@ -26,7 +28,7 @@ class MIDIBytes:
                 raise ValueError(f"Invalid MIDI byte: 0 < {v} < 0x7F")
         if length and len(vals) < length:
             diff = length - len(vals)
-            vals = [0]*diff + vals
+            vals = [0] * diff + vals
             self.length = length
         self.bytes = vals
 
@@ -37,7 +39,13 @@ class MIDIBytes:
         return f"{self.__class__.__name__}('{self.__str__()}')"
 
     def __eq__(self, other):
-        if not isinstance(other, (Address,MIDIBytes,)):
+        if not isinstance(
+            other,
+            (
+                Address,
+                MIDIBytes,
+            ),
+        ):
             return NotImplemented
         return self.bytes == other.bytes
 
@@ -62,7 +70,13 @@ class MIDIBytes:
         return self.to_int() >= other.to_int()
 
     def __add__(self, other):
-        if not isinstance(other, (int, MIDIBytes,)):
+        if not isinstance(
+            other,
+            (
+                int,
+                MIDIBytes,
+            ),
+        ):
             return NotImplemented
         else:
             if isinstance(other, int):
@@ -115,13 +129,13 @@ class MIDIBytes:
 
     def to_gtype(self, val_type: str):
         # log.debug(f"{val_type=}")
-        if val_type == 'gboolean':
+        if val_type == "gboolean":
             return self.bool
-        elif val_type == 'gint':
+        elif val_type == "gint":
             return self.int
-        elif val_type == 'gchararray':
+        elif val_type == "gchararray":
             return self.str
-        elif val_type == 'gdouble':
+        elif val_type == "gdouble":
             return float(self.int)
         else:
             log.warning(f"midi_bytes.py:127-Not recognized GType: {val_type}")
@@ -136,7 +150,7 @@ class MIDIBytes:
         return value
 
     def to_chars(self) -> str:
-        chars = ''.join(chr(b) for b in self.bytes)
+        chars = "".join(chr(b) for b in self.bytes)
         return chars
 
     @staticmethod
@@ -161,6 +175,7 @@ class MIDIBytes:
             length = max(1, (value.bit_length() + 6) // 7)
         return cls(cls.int_to_hexstring(value, length))
 
+
 class Address(MIDIBytes):
     def __init__(self, addr=None):
         if isinstance(addr, Address):
@@ -169,7 +184,13 @@ class Address(MIDIBytes):
         super().__init__(addr, length=4)
 
     def __add__(self, other):
-        if not isinstance(other, (int, MIDIBytes,)):
+        if not isinstance(
+            other,
+            (
+                int,
+                MIDIBytes,
+            ),
+        ):
             return NotImplemented
         if isinstance(other, int):
             value = self.to_int() + other

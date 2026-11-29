@@ -1,6 +1,8 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Gdk, GObject
+
 
 class TabbedPanel(Gtk.Box):
     def __init__(self):
@@ -10,7 +12,7 @@ class TabbedPanel(Gtk.Box):
         self.stack.set_transition_duration(150)
 
         sidebar = Gtk.StackSidebar()
-        sidebar.set_stack( self.stack )
+        sidebar.set_stack(self.stack)
         self.set_vexpand(True)
 
         self.append(sidebar)

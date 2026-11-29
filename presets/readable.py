@@ -9,7 +9,7 @@ if len(sys.argv) < 2:
     sys.exit(1)
 
 filein = sys.argv[1]
-fileout = filein.split('.')[0] + "_read.tsl"
+fileout = filein.split(".")[0] + "_read.tsl"
 
 # Lecture du fichier JSON
 with open(filein, "r", encoding="utf-8") as f:

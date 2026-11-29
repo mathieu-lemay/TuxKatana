@@ -1,6 +1,8 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk#, GLib, Gdk
+from gi.repository import Gtk  # , GLib, Gdk
+
 
 class ConnectWait(Gtk.Dialog):
     def __init__(self, app, parent):
@@ -14,7 +16,7 @@ class ConnectWait(Gtk.Dialog):
         label = Gtk.Label(label="Waiting for Device...")
         spinner = Gtk.Spinner()
         spinner.start()
-        button=Gtk.Button(label="Quit")
+        button = Gtk.Button(label="Quit")
         button.connect("clicked", lambda *_: app.quit())
 
         box.append(label)

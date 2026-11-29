@@ -2,7 +2,9 @@ from gi.repository import GLib
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
+
 
 class AntiFlood:
     def __init__(self, *args, delay_ms=100, **kwargs):
@@ -23,5 +25,3 @@ class AntiFlood:
             self._pending_value = None
         self._flush_id = None
         return False
-
-

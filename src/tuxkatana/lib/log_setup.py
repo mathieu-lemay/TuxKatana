@@ -7,9 +7,11 @@ LOGGER_NAME = "TuxKatana"
 SYSEX = 5
 logging.addLevelName(SYSEX, "SYSEX")
 
+
 def sysex(self, message, *args, **kwargs):
-    #if self.isEnabledFor(SYSEX):
+    # if self.isEnabledFor(SYSEX):
     self._log(SYSEX, message, args, **kwargs)
+
 
 logging.Logger.sysex = sysex
 
@@ -17,12 +19,12 @@ logging.Logger.sysex = sysex
 # --- 2. Formatter par niveau ---
 class LevelFormatter(logging.Formatter):
     FORMATS = {
-        logging.DEBUG:    "%(filename)s:%(lineno)d-%(funcName)s: %(message)s",
-        logging.INFO:     "[\033[32mINFO\033[0m] %(message)s",
-        logging.WARNING:  "⚠️ \033[33mWARNING\033[0m: %(message)s",
-        logging.ERROR:    "❌\033[31mERROR\033[0m: %(message)s",
+        logging.DEBUG: "%(filename)s:%(lineno)d-%(funcName)s: %(message)s",
+        logging.INFO: "[\033[32mINFO\033[0m] %(message)s",
+        logging.WARNING: "⚠️ \033[33mWARNING\033[0m: %(message)s",
+        logging.ERROR: "❌\033[31mERROR\033[0m: %(message)s",
         logging.CRITICAL: "🔥\033[5m\033[31mCRITICAL\033[0m: %(message)s",
-        SYSEX:            ">>> %(message)s",
+        SYSEX: ">>> %(message)s",
     }
 
     def format(self, record):
@@ -36,13 +38,16 @@ class ExcludeLevelFilter(logging.Filter):
     def __init__(self, level):
         super().__init__()
         self.level = level
+
     def filter(self, record):
         return record.levelno != self.level
+
 
 class ExactLevelFilter(logging.Filter):
     def __init__(self, level):
         super().__init__()
         self.level = level
+
     def filter(self, record):
         return record.levelno == self.level
 
@@ -68,7 +73,9 @@ def setup_logger() -> logging.Logger:
         debug_handler = logging.StreamHandler()
         debug_handler.setLevel(logging.DEBUG)
         debug_handler.addFilter(ExactLevelFilter(logging.DEBUG))
-        debug_handler.setFormatter(logging.Formatter("%(filename)s:%(lineno)d-%(funcName)s: %(message)s"))
+        debug_handler.setFormatter(
+            logging.Formatter("%(filename)s:%(lineno)d-%(funcName)s: %(message)s")
+        )
         logger.addHandler(debug_handler)
 
         # Handler fichier sysex → uniquement SYSEX
@@ -90,6 +97,8 @@ def setup_logger() -> logging.Logger:
         logger.setLevel(logging.DEBUG)
 
     return logger
+
+
 if __name__ == "__main__":
     log = setup_logger()
 

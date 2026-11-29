@@ -6,7 +6,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import GObject
 
 config = load_config()
-dots = config['DOTS']
+dots = config["DOTS"]
 
 import logging
 
@@ -74,7 +74,6 @@ class KS_Settings(Gtk.Box):
             self.delay_r = DelayReverb(ctrl)
             self.append(self.delay_r)
 
-
         else:
             label = Gtk.Label(label="WIP")
             self.append(label)
@@ -87,10 +86,10 @@ class CommLabel(Gtk.Label):
         # self.device = device
         super().__init__(label=self.states[0])
         self.set_halign(Gtk.Align.START)
-        self.get_style_context().add_class('comm')
-        device.bind_property("comm", self, "label", \
-                             GObject.BindingFlags.DEFAULT, \
-                             self._switch)  # SYNC_CREATE)
+        self.get_style_context().add_class("comm")
+        device.bind_property(
+            "comm", self, "label", GObject.BindingFlags.DEFAULT, self._switch
+        )  # SYNC_CREATE)
 
     def _switch(self, binding, value):
         self.set_label(self.states[value])
@@ -106,7 +105,7 @@ class Settings(Gtk.Box):
 
         self.tuner_b = Gtk.Button(label=">🎸<")
         self.tuner_b.set_halign(Gtk.Align.START)
-        self.tuner_b.get_style_context().add_class('edit-mode')
+        self.tuner_b.get_style_context().add_class("edit-mode")
         self.tuner_b.set_tooltip_text("Tuner Dialog")
         self.tuner_b.connect("clicked", self.open_tuner)
 
@@ -115,22 +114,35 @@ class Settings(Gtk.Box):
         self.title.set_hexpand(True)
         self.edit_tog = Gtk.ToggleButton(label=" ⚠️ ")
         self.edit_tog.set_halign(Gtk.Align.END)
-        self.edit_tog.get_style_context().add_class('edit-mode')
+        self.edit_tog.get_style_context().add_class("edit-mode")
         self.edit_tog.set_tooltip_text("Toggle Edit Mode")
         self.edit_tog.connect("toggled", self.toggle_edit_mode)
-        ctrl.bind_property("edit_mode", self.edit_tog, \
-                           "active", GObject.BindingFlags.SYNC_CREATE | \
-                           GObject.BindingFlags.BIDIRECTIONAL)
+        ctrl.bind_property(
+            "edit_mode",
+            self.edit_tog,
+            "active",
+            GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.BIDIRECTIONAL,
+        )
         h_box.append(self.comm)
         h_box.append(self.tuner_b)
         h_box.append(self.title)
         h_box.append(self.edit_tog)
         self.append(h_box)
-        ctrl.bind_property("name", self.title, \
-                           "label", GObject.BindingFlags.DEFAULT)
+        ctrl.bind_property("name", self.title, "label", GObject.BindingFlags.DEFAULT)
 
         tabs = KS_TabbedPanel()
-        for name in ["PRESETS", "PRE-AMP", "BOOSTER", "MOD", "FX", "DELAY", "REVERB", "DELAY_R", "CHAIN", "DEBUG"]:
+        for name in [
+            "PRESETS",
+            "PRE-AMP",
+            "BOOSTER",
+            "MOD",
+            "FX",
+            "DELAY",
+            "REVERB",
+            "DELAY_R",
+            "CHAIN",
+            "DEBUG",
+        ]:
             page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
             tabs.add_tab(page, name.lower(), name)
             if name == "PRESETS":
@@ -156,20 +168,22 @@ class Settings(Gtk.Box):
         self.tuner = TunerDialog(self, btn.get_root())
         self.tuner.connect("response", lambda d, r: self.stop_tuner(d))
         self.tuner.present()
-        threading.Thread(target=self.tuner.processing_thread, args=(self.tuner,), daemon=True).start()
+        threading.Thread(
+            target=self.tuner.processing_thread, args=(self.tuner,), daemon=True
+        ).start()
         device_index = self.tuner.find_katana_device()
         self.stream = sd.InputStream(
             device=device_index,
             channels=1,
             samplerate=FS,
             blocksize=BLOCKSIZE,
-            callback=self.tuner.audio_callback
+            callback=self.tuner.audio_callback,
         )
         self.stream.start()
 
     def stop_tuner(self, dialog):
         # global stop_flag; stop_flag=True
-        self.stream.stop();
+        self.stream.stop()
         self.stream.close()
         self.tuner.close()
         self.ctrl.parent.win.set_sensitive(True)

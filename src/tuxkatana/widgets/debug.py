@@ -7,12 +7,14 @@ from gi.repository import Gtk
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
 
 config = load_config()
-dots = config['DOTS']
+dots = config["DOTS"]
 
 from tuxkatana.lib.midi_bytes import Address, MIDIBytes
+
 
 class Debug(Gtk.Box):
     def __init__(self, ctrl):
@@ -97,10 +99,10 @@ class Debug(Gtk.Box):
         mode = self.midi.get_active_text()
         if mode == "SysEx":
             cmd = self.cmd.get_active_text()
-            cmd = True if cmd == 'SET' else False
-            Addr = Address( self.address.get_text() )
-            Data = MIDIBytes( self.value.get_text() )
-            self.ctrl.send( Addr, Data, cmd )
+            cmd = True if cmd == "SET" else False
+            Addr = Address(self.address.get_text())
+            Data = MIDIBytes(self.value.get_text())
+            self.ctrl.send(Addr, Data, cmd)
         elif mode == "Program_Change":
             program = int(self.address.get_text())
             self.ctrl.pc.program = program

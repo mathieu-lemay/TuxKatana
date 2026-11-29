@@ -1,5 +1,5 @@
-
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GObject
 
@@ -8,16 +8,18 @@ from tuxkatana.widgets.box_inner import BoxInner
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
 
 from tuxkatana.lib.effect import Effect
 from tuxkatana.lib.set_mapping import add_properties
 
+
 @add_properties()
 class Vibrato(Effect, Gtk.Box):
-    vi_rate_lvl     = GObject.Property(type=int, default=0)
-    vi_dept_lvl     = GObject.Property(type=int, default=0)
-    vi_levl_lvl     = GObject.Property(type=int, default=0)
+    vi_rate_lvl = GObject.Property(type=int, default=0)
+    vi_dept_lvl = GObject.Property(type=int, default=0)
+    vi_levl_lvl = GObject.Property(type=int, default=0)
 
     def __init__(self, ctrl, pprefx=""):
         super().__init__(ctrl, self.mapping, pprefx)
@@ -28,14 +30,14 @@ class Vibrato(Effect, Gtk.Box):
         box = BoxInner("Vibrato")
         self.append(box)
 
-        self.vi_rate = Slider( "Rate", "normal", self, "vi_rate_lvl" )
+        self.vi_rate = Slider("Rate", "normal", self, "vi_rate_lvl")
         box.append(self.vi_rate)
 
-        self.vi_dept = Slider( "Depth", "normal", self, "vi_dept_lvl" )
+        self.vi_dept = Slider("Depth", "normal", self, "vi_dept_lvl")
         box.append(self.vi_dept)
 
         box = BoxInner("Level")
         self.append(box)
 
-        self.vi_levl = Slider( "Level", "normal", self, "vi_levl_lvl" )
+        self.vi_levl = Slider("Level", "normal", self, "vi_levl_lvl")
         box.append(self.vi_levl)

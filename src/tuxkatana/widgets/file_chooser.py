@@ -1,21 +1,25 @@
 import gi
+
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gio #GLib, Gdk, GObject
+from gi.repository import Gtk, Gio  # GLib, Gdk, GObject
 import os
 
 import logging
 from tuxkatana.lib.log_setup import LOGGER_NAME
+
 log = logging.getLogger(LOGGER_NAME)
 
+
 class FileChooser(Gtk.FileChooserDialog):
-    def __init__(self, win, parent, title="Choose Preset file",
-                 action=Gtk.FileChooserAction.OPEN):#,
-        self.parent= parent
+    def __init__(
+        self, win, parent, title="Choose Preset file", action=Gtk.FileChooserAction.OPEN
+    ):  # ,
+        self.parent = parent
         super().__init__(title=title, transient_for=win, action=action)
 
         self.set_modal(True)
         cwd = os.getcwd()
-        self.set_current_folder(Gio.File.new_for_path(cwd+"/presets"))
+        self.set_current_folder(Gio.File.new_for_path(cwd + "/presets"))
 
     def add_filter(self, name, patterns):
         f = Gtk.FileFilter()
@@ -39,4 +43,3 @@ class FileChooser(Gtk.FileChooserDialog):
 
         self.connect("response", on_response)
         self.show()
-
