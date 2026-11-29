@@ -16,7 +16,10 @@ dependencies = [
 ]
 
 [project.scripts]
-tuxkatana = "TuxKatana:main"
+tuxkatana = "tuxkatana.TuxKatana:main"
+
+[tool.poetry]
+packages = [{include = "tuxkatana", from = "src"}]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

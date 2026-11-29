@@ -1,18 +1,18 @@
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GLib, Gdk, GObject
+from gi.repository import Gtk, GObject
 
-from widgets.slider import Slider
-from widgets.toggle import Toggle
-from widgets.box_inner import BoxInner
-from widgets.combo_store import ComboStore
+from tuxkatana.widgets import Slider
+from tuxkatana.widgets import Toggle
+from tuxkatana.widgets import BoxInner
+from tuxkatana.widgets import ComboStore
 
 import logging
-from lib.log_setup import LOGGER_NAME
+from tuxkatana.lib.log_setup import LOGGER_NAME
 log = logging.getLogger(LOGGER_NAME)
 
-from lib.effect import Effect
-from lib.set_mapping import add_properties
+from tuxkatana.lib import Effect
+from tuxkatana.lib import add_properties
 
 @add_properties()
 class Tmp(Effect, Gtk.Box):
