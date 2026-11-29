@@ -29,7 +29,7 @@ class AcuProcessor(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
 
         self.types_list = ComboStore( self, self.types, 'ap_type_idx')
         self.append(self.types_list)
@@ -57,6 +57,3 @@ class AcuProcessor(Effect, Gtk.Box):
 
         self.ap_eff = Slider( "Effect", "normal", self, "ap_eff_lvl" )
         box_lv.append(self.ap_eff)
-
-
-

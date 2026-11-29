@@ -28,7 +28,7 @@ class PedalWah(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-        
+
         box_pw = BoxInner("Pedal Wah")
         self.types_list = ComboStore( self, self.types, "pw_type_idx")
         box_pw.append(self.types_list)
@@ -51,5 +51,3 @@ class PedalWah(Effect, Gtk.Box):
 
         self.append(box_pw)
         self.append(box_lvl)
-
-

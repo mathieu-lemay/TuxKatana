@@ -21,5 +21,3 @@ class ConnectWait(Gtk.Dialog):
         box.append(spinner)
         box.append(button)
         self.set_child(box)
-
-

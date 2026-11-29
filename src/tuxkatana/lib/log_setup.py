@@ -98,4 +98,3 @@ if __name__ == "__main__":
     log.info("Un info")
     log.warning("Un warning")
     log.error("Une erreur")
-

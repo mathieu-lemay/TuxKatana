@@ -39,7 +39,7 @@ class Switcher(Gtk.Box):
         for bank in [self.bank_a, self.bank_b]:
             for but in bank.buttons:
                 but.toggled_id = but.connect("toggled", self.set_channel)
-        
+
     def on_status_changed(self, ctrl, obj, bind_prop):
         # log.debug(f"{obj.name} {obj.get_property(bind_prop)=}")
         obj_name = obj.name.lower()
@@ -115,4 +115,3 @@ class Effects(Gtk.Box):
         else:
             self.ctrl.set_off(button.path)
             button.is_active = True
-

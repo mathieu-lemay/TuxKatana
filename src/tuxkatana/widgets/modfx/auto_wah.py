@@ -27,7 +27,7 @@ class AutoWah(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-        
+
         box_eff = BoxInner("Effect")
 
         self.filter_sw = Toggle("Low/Band Filter")
@@ -63,4 +63,3 @@ class AutoWah(Effect, Gtk.Box):
         self.append(box_eff)
         self.append(box_aw)
         self.append(box_lvl)
-

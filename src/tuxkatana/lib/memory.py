@@ -102,5 +102,3 @@ class Memory(GObject.GObject):
         self._timer_id = None
         self.emit("mry-loaded")
         return False
-
-

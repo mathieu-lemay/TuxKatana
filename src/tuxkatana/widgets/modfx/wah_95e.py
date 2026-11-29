@@ -50,5 +50,3 @@ class Wah95e(Effect, Gtk.Box):
 
         self.w9_dmix = Slider( "Direct Mix", "normal", self, "w9_dmix_lvl" )
         box.append(self.w9_dmix)
-
-

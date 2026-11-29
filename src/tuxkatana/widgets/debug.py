@@ -29,7 +29,7 @@ class Debug(Gtk.Box):
         self.cmd.append_text("GET")
         self.cmd.append_text("SET")
         self.cmd.set_active(0)
-        
+
         h_box1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         label = Gtk.Label(label="Adresse: ")
         h_box1.append(label)

@@ -27,7 +27,7 @@ class WaveSynth(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box_ws = BoxInner("Wave Synth")
         self.append(box_ws)
 
@@ -57,4 +57,3 @@ class WaveSynth(Effect, Gtk.Box):
 
         self.ws_dmix = Slider( "Direct Mix", "normal", self, "ws_dmix_lvl" )
         box_lv.append(self.ws_dmix)
-

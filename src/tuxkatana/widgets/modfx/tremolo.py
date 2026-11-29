@@ -24,7 +24,7 @@ class Tremolo(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box = BoxInner("Tremolo")
         self.append(box)
 
@@ -42,5 +42,3 @@ class Tremolo(Effect, Gtk.Box):
 
         self.tr_levl = Slider( "Level", "normal", self, "tr_levl_lvl" )
         box.append(self.tr_levl)
-
-

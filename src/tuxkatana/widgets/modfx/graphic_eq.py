@@ -1,6 +1,6 @@
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GObject# GLib, Gdk, 
+from gi.repository import Gtk, GObject# GLib, Gdk,
 
 from tuxkatana.widgets.slider import Slider
 from tuxkatana.widgets.box_inner import BoxInner
@@ -31,7 +31,7 @@ class GraphicEq(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(3)
         self.parent_prefix = pprefx
-        
+
         box_co = BoxInner()
 
         self.ge_31h = Slider( "31 Hz", "gain", self, "ge_31h_lvl" )
@@ -70,5 +70,3 @@ class GraphicEq(Effect, Gtk.Box):
 
         self.append(box_co)
         self.append(box_lvl)
-
-

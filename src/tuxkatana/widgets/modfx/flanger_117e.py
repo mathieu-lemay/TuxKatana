@@ -40,4 +40,3 @@ class Flanger117e(Effect, Gtk.Box):
 
         self.f1_regn = Slider( "Regeneration", "normal", self, "f1_regn_lvl" )
         box.append(self.f1_regn)
-

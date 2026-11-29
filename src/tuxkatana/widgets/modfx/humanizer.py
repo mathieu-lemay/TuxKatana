@@ -70,5 +70,3 @@ class Humanizer(Effect, Gtk.Box):
 
         self.hu_dmix = Slider( "Direct Mix", "normal", self, "hu_dmix_lvl" )
         box.append(self.hu_dmix)
-
-

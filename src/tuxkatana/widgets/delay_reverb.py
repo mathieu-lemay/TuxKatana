@@ -52,7 +52,7 @@ class DelayReverb(Effect, Gtk.Box):
         super().__init__(ctrl, self.mapping)
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
-        
+
         banks = {"GREEN":'1', "RED":'2', "YELLOW":'3'}
         self.bank_select = Bank("DELAY", banks)
         self.bank_select.buttons[0].set_status_id(1)
@@ -68,11 +68,11 @@ class DelayReverb(Effect, Gtk.Box):
         self.types_store = ComboStore( self, self.types, 'dr_type_idx')
         box_sel.append(self.types_store)
         self.types_store.connect("changed", self.on_type_changed)
-        self.volume = Slider( 
+        self.volume = Slider(
                 "Volume", "normal", self, "dr_vol_lvl" )
         box_sel.append(self.volume)
         self.append(box_sel)
- 
+
         ### Show/Hide Boxes and +
         self.bank_dual = Bank("DUAL DELAY", {'DELAY_1':'1', 'DELAY_2':'2'})
         self.bank_dual.buttons[0].set_active(True)
@@ -190,7 +190,7 @@ class DelayReverb(Effect, Gtk.Box):
         self.mod_depth= Slider(
                 "Depth", "normal", self, "dr_mod_depth_lvl" )
         self.box_mod.append(self.mod_depth)
-        
+
         self.append(self.box_mod)
 
         #Levels
@@ -243,7 +243,7 @@ class DelayReverb(Effect, Gtk.Box):
             self.dr_y_time,
             self.dr_y_fb,
             self.dr_y_h_cut,
-            self.dr_y_eff, 
+            self.dr_y_eff,
         ]
         for w in base_widgets + duals:
             w.hide()
@@ -279,5 +279,3 @@ class DelayReverb(Effect, Gtk.Box):
             self.types_store.append([i,name, code])
             i += 1
         i = 0
-
-

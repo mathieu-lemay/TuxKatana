@@ -24,5 +24,3 @@ class ChannelChooser(Gtk.Dialog):
 
     def get_selected_channel(self):
         return self.channels.get_active()+1
-
-

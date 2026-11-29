@@ -23,7 +23,7 @@ class Harmonist(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box_ha = BoxInner("TODO")
         label = Gtk.Label(label='TODO')
         box_ha.append(label)
@@ -38,5 +38,3 @@ class Harmonist(Effect, Gtk.Box):
         #     "active", GObject.BindingFlags.SYNC_CREATE |\
         #     GObject.BindingFlags.BIDIRECTIONAL )
         # box_eff.append(self.filter_sw)
-
-

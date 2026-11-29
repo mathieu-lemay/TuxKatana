@@ -32,7 +32,7 @@ AMP:
       - R-Fier Modern   15
       - Core Metal      07
 
-      60 00 06 50 -> [00|01|02|03|04] 
+      60 00 06 50 -> [00|01|02|03|04]
    GAIN:
       60 00 00 22 -> write value
       60 00 06 51 <- read status
@@ -55,7 +55,7 @@ EQ:
 BOOSTER:
    Sniff Send:
       Drive:
-         60 00 00 12 
+         60 00 00 12
       Level:
          60 00 00 17
       Types:
@@ -104,7 +104,7 @@ FX:
       Level:
          60 00 04 14 ?
          60 00 06 59
-         
+
 DELAY:
    60 00 05 00
    60 00 06 5A

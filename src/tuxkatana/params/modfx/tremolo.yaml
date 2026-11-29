@@ -4,4 +4,3 @@ SEND:
   tr_rate_lvl:  "60 00 02 14" # Rate
   tr_dept_lvl:  "60 00 02 15" # Deth
   tr_levl_lvl:  "60 00 02 16" # Level
-

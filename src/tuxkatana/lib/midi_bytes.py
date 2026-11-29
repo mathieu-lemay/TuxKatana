@@ -189,5 +189,3 @@ class Address(MIDIBytes):
             value = self.to_int() - other
             return Address.from_int(value, len(self.bytes))
         return NotImplemented
-
-

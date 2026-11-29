@@ -9,4 +9,3 @@ SEND:
           # 00 28>04 58=40rpm>600rpm
   dc_ints_lvl:  "60 00 02 56" # Intensity
   dc_volm_lvl:   "60 00 02 57" # Volume
-

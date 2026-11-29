@@ -26,7 +26,7 @@ class Tmp(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box_ = BoxInner("")
         self.append(box_)
 
@@ -42,4 +42,3 @@ class Tmp(Effect, Gtk.Box):
 
         self.types_list = ComboStore( self, self.types, self.prefix + "type_idx")
         box_sel.append(self.types_list)
-

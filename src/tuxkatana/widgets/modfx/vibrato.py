@@ -39,5 +39,3 @@ class Vibrato(Effect, Gtk.Box):
 
         self.vi_levl = Slider( "Level", "normal", self, "vi_levl_lvl" )
         box.append(self.vi_levl)
-
-

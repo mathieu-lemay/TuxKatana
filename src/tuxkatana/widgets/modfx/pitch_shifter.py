@@ -68,4 +68,3 @@ class PitchShifter(Effect, Gtk.Box):
 
         self.dirc = Slider( "Direct Mix", "normal", self, "ps_dirc_lvl" )
         box_lv.append(self.dirc)
-

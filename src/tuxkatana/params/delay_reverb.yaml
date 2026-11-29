@@ -2,7 +2,7 @@ SEND:
   delrev_sw:       "60 00 05 20"
   dr_type:        "60 00 05 21"
   dr_time_lvl:    "60 00 05 22" # '00 01' -> '0f 50'=1ms->2s
-  dr_feedback_lvl: "60 00 05 24" 
+  dr_feedback_lvl: "60 00 05 24"
   dr_high_cut_lvl: "60 00 05 25" # '00' -> '0e'=630Hz->12.5k
   dr_effect_lvl:  "60 00 05 26"
   dr_dmix_lvl:    "60 00 05 27"
@@ -45,4 +45,3 @@ Types:
   "Tap Echo":     '08'
   "Modulate":     '09'
   "SDE-3000":     '0A'
-

@@ -47,5 +47,3 @@ class AcGuitarsim(Effect, Gtk.Box):
 
         self.ag_lvl = Slider( "Level", "normal", self, "ag_levl_lvl" )
         box.append(self.ag_levl)
-
-

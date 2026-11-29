@@ -23,7 +23,7 @@ class SlowGear(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box_sg = BoxInner("Slow Gear")
         self.append(box_sg)
 
@@ -39,5 +39,3 @@ class SlowGear(Effect, Gtk.Box):
 
         self.level= Slider( "Sens", "normal", self, "sg_levl_lvl" )
         box_lvl.append(self.level)
-
-

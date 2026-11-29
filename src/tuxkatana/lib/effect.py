@@ -115,7 +115,7 @@ class Effect:
                 self.direct_set(prop, val)
             else:
                 log.warning("{prop}: {val=}")
-       
+
 
     def type_val(self, prop, val):
         # log.debug(f"{prop=} {val=}")
@@ -124,4 +124,3 @@ class Effect:
         if isinstance(val, MIDIBytes):
             return val.to_gtype(val_type)
         return val
-

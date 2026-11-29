@@ -25,7 +25,7 @@ class Octave(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box_oc = BoxInner("Octave")
         self.append(box_oc)
 
@@ -40,4 +40,3 @@ class Octave(Effect, Gtk.Box):
 
         self.dmix = Slider( "Direct Mix", "normal", self, "oc_dmix_lvl" )
         box_lv.append(self.dmix)
-

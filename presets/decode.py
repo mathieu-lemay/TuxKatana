@@ -36,4 +36,3 @@ with open("format_preset.yaml", 'w') as f:
 #    json.dump(data, f, indent=4, ensure_ascii=False)
 
 #print(f"✅ JSON formaté écrit dans {fileout}")
-

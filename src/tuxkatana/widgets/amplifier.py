@@ -79,7 +79,7 @@ class Amplifier(Effect, Gtk.Box):
         box_unk.append(self.sld_unk_2 )
         self.append(box_unk)
         self.mry.connect("mry-loaded", self.set_am_type)
-        
+
     def on_mry_changed(self, mry, addr, val):
         prop = self.mapping.inverse.get(addr, None)
         if not prop:
@@ -135,4 +135,4 @@ class Amplifier(Effect, Gtk.Box):
         num = list(self.types.values()).index(svalue)
         self.direct_set('am_type_idx', num)
 
- 
+

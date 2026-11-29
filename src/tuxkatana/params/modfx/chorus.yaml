@@ -13,4 +13,3 @@ SEND:
   ch_low_lvl:   "60 00 02 3B" # Low
   ch_high_lvl:  "60 00 02 3F" # High
   ch_dmix_lvl:  "60 00 02 40" # Direct
-

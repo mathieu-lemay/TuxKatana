@@ -74,7 +74,7 @@ class Bank(Gtk.Grid):
         self.set_inactives(button)
         button.handler_unblock(button.handler_id)
 
-           
+
     def on_toggled(self, widget, idx):
         # log.debug(f"{widget.name}: {widget.get_active()}" )
         if not self.single or hasattr(self, "f_bank"):
@@ -89,5 +89,3 @@ class Bank(Gtk.Grid):
                 button.handler_block(button.handler_id)
                 button.set_active(False)
                 button.handler_unblock(button.handler_id)
-
-

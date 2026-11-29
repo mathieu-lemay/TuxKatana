@@ -31,7 +31,7 @@ class ParametricEq(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(3)
         self.parent_prefix = pprefx
-        
+
         box_co = BoxInner()
 
         self.pe_loco= Slider( "Low Cut Off", "low_freq", self, "pe_loco_lvl" )
@@ -71,5 +71,3 @@ class ParametricEq(Effect, Gtk.Box):
 
         self.append(box_co)
         self.append(box_lvl)
-
-

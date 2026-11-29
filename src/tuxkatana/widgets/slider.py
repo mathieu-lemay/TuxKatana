@@ -44,10 +44,10 @@ class Slider(AntiFlood, Gtk.Box):
         self.append(label)
         self.append(self.scale)
         self.get_style_context().add_class('slider')
-        
+
         if bind_prop:
             self.name = bind_prop
-        
+
         if own_ctrl:
             self.own_ctrl = own_ctrl
             # log.debug(f"{bind_prop}")
@@ -152,5 +152,3 @@ class Slider(AntiFlood, Gtk.Box):
             b = y1 - a * x1
             repeat = a * v + b
             return self.vals['unit'].format(repeat=repeat)
-
-

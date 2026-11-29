@@ -29,7 +29,7 @@ class Phaser(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
 
         self.types_list = ComboStore( self, self.types, "ph_type_idx")
         self.append(self.types_list)
@@ -60,4 +60,3 @@ class Phaser(Effect, Gtk.Box):
 
         self.ph_dmix = Slider( "Direct Mix", "normal", self, "ph_dmix_lvl" )
         box.append(self.ph_dmix)
-

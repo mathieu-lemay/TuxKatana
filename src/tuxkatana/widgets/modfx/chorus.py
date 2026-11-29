@@ -73,4 +73,3 @@ class Chorus(Effect, Gtk.Box):
 
         self.ch_dmix = Slider( "Direct Mix", "normal", self, "ch_dmix_lvl" )
         self.append(self.ch_dmix)
-

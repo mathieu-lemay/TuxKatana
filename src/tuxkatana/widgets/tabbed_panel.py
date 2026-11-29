@@ -21,5 +21,3 @@ class TabbedPanel(Gtk.Box):
 
     def set_active_tab(self, name):
         self.stack.set_visible_child_name(name)
-
-

@@ -26,7 +26,7 @@ class Flanger(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box_se = BoxInner("Flanger")
         self.append(box_se)
 
@@ -53,4 +53,3 @@ class Flanger(Effect, Gtk.Box):
 
         self.fl_dmix = Slider( "Direct Mix", "normal", self, "fl_dmix_lvl" )
         box.append(self.fl_dmix)
-

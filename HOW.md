@@ -1,7 +1,7 @@
 # How
 
-   * All hexa bytes are MIDI (base 128) : 0x7F +1 = 0x00 
-   
+   * All hexa bytes are MIDI (base 128) : 0x7F +1 = 0x00
+
    > see: [MIDIBytes](src/tuxkatana/lib/midi_bytes.py)
    * All messages are F0 ... F7 enclosed (added by mido)
    * Scan device request by sending  '7F 00 06 01'
@@ -11,11 +11,11 @@
    * Each address corresponding to one (or more) bytes of each setting is stored as a variable in the YAML files named according to each effect.
 
 ## Naming convention
- Each effect must be named precisely ([@add_property decorator](src/tuxkatana/lib/set_mapping.py)), with its corresponding YAML file name determines its properties based on a prefix.  
+ Each effect must be named precisely ([@add_property decorator](src/tuxkatana/lib/set_mapping.py)), with its corresponding YAML file name determines its properties based on a prefix.
  [ModFx](src/tuxkatana/widgets/mod_fx.py) Effects are added in the respective modfx folder
 
 Example : 'Booster'
- 
+
    * py_file : [widgets/booster.py](src/tuxkatana/widgets/booster.py)
    * yaml_file : [params/booster.yaml](./params/booster.yaml)
    * class_name: 'Booster'
@@ -35,7 +35,7 @@ Mido Message constructed with [SysEx](src/tuxkatana/lib/sysex.py)
 Approximately interpreted:
    * ◀ F0 7E 00 06 01 F7        # Scan devices
    * ▶ F0 7E 00 06 02 41 33 03 00 00 06 00 00 00 F7
-      * '41': Vendor (Boss) 
+      * '41': Vendor (Boss)
       * '33': Model (Katana Mk2)
       * '03': ???
       * '00 06 00 00': Firmware version ?
@@ -50,7 +50,7 @@ The following is Ok:
    * ▶ F0 41 00 00 00 00 33 12 10 00 00 00 4B 41 54 41 4E 41 20 4D 6B 32 20 20 20 20 20 20 76 F7
       * '12': Set
       * 4B 41 54 41 4E 41 20 4D 6B 32 ... 20': "KATANA Mk2"
-```python  
+```python
 >>> MIDIBytes('4B 41 54 41 4E 41 20 4D 6B 32 20').to_chars()
 'KATANA Mk2 '
 ```
@@ -65,8 +65,8 @@ The following is Ok:
 >>> MIDIBytes('0F 00').int
 1920
 ```
-   * ▶ 5 Messages of data size of 241, with corresponding adresses  
-```python  
+   * ▶ 5 Messages of data size of 241, with corresponding adresses
+```python
 >>> Address('60 00 00 00') + 241
 Address('60 00 01 71')
 >>> Address('60 00 01 71') + 241
@@ -78,19 +78,19 @@ Address('60 00 03 62')
 ### Edit Mode
 
     Toggled at '7F 00 00 01': ['00' | '01']
-    
+
 
 ### Channel Change
-    
+
  Send 3 MIDIBytes at Address('00 01 00 00'): see 'SWITCHER' in [config.yaml](./params/config.yaml)
 
 
 ## Presets
 
-  1. First write a preset with the json and paramSet format to your amp with some other app :  
+  1. First write a preset with the json and paramSet format to your amp with some other app :
 for example : file: TuxKatana/preset.tsl
 
-```json  
+```json
 {
     "name": "fxTest1",
     "formatRev": "0002",
@@ -108,13 +108,13 @@ for example : file: TuxKatana/preset.tsl
                         "78",
                         "54",
 
-```  
+```
 
-  2. Start TuxKatana app, then click on "Save Mry to File" button in the DEBUG tab  
-  3. Compare the preset.tsl file, with memory_dump.bin  
- 
-```bash  
+  2. Start TuxKatana app, then click on "Save Mry to File" button in the DEBUG tab
+  3. Compare the preset.tsl file, with memory_dump.bin
+
+```bash
 TuxKatana/:$ python compare_tsl_mry.py preset.tsl memory_dump.bin
-```  
- 
+```
+
 ![output example](./snapshots/compare_tsl_mry.png)

@@ -39,4 +39,3 @@ class HeavyOctave(Effect, Gtk.Box):
 
         self.ho_dmix = Slider( "Direct Mix", "normal", self, "ho_dmix_lvl" )
         box.append(self.ho_dmix)
-

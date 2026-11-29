@@ -5,4 +5,3 @@ SEND:
   sl_trig_lvl:  "60 00 02 23" # Trig Sens
   sl_eff_lvl:   "60 00 02 24" # Effect
   sl_dmix_lvl:  "60 00 02 25" # Direct Mix
-

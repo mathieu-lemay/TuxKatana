@@ -10,4 +10,3 @@ WorkingDirectory=/usr/local/src/TuxKatana/
 
 [Install]
 WantedBy=graphical-session.target
-

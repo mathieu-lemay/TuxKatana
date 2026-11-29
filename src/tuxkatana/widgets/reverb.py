@@ -66,7 +66,7 @@ class Reverb(Effect, Gtk.Box):
         self.connect("notify::re-mode", self.on_mode_sel)
         self.connect("notify::re-status", self.on_status_changed)
 
-        self.volume = Slider( 
+        self.volume = Slider(
                 "Volume", "normal", self, "re_vol_lvl" )
         self.volume.set_hexpand(True)
         box_sel.append(self.volume)
@@ -83,7 +83,7 @@ class Reverb(Effect, Gtk.Box):
                 "Time", "time_10s", self, "re_time_lvl" )
         box_revb.append(self.time)
 
-        self.density = Slider( 
+        self.density = Slider(
                 "Density", "density", self, "re_density_lvl" )
         box_revb.append(self.density)
 
@@ -147,4 +147,3 @@ class Reverb(Effect, Gtk.Box):
                 log.warning("re_status should not be 0")
             else:
                 but.set_color(val)
-

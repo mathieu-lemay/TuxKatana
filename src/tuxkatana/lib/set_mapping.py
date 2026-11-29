@@ -52,4 +52,3 @@ def add_properties():
 
         return cls
     return decorator
-

@@ -52,5 +52,3 @@ class Toggle(Gtk.ToggleButton):
             self.set_label(self.label_on)
         else:
             self.set_label(self.label_off)
-
-

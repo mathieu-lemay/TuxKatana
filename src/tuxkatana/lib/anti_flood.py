@@ -23,5 +23,5 @@ class AntiFlood:
             self._pending_value = None
         self._flush_id = None
         return False
-    
-      
+
+

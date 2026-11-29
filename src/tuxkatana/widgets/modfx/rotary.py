@@ -24,7 +24,7 @@ class Rotary(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box = BoxInner("Rotary")
         self.append(box)
 
@@ -39,4 +39,3 @@ class Rotary(Effect, Gtk.Box):
 
         self.ro_levl = Slider( "Level", "normal", self, "ro_levl_lvl" )
         box.append(self.ro_levl)
-

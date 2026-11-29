@@ -47,5 +47,3 @@ class Phaser90e(Effect, Gtk.Box):
 
         self.p9_levl = Slider( "Level", "normal", self, "p9_levl_lvl" )
         box.append(self.p9_levl)
-
-

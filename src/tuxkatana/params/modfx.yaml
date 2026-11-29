@@ -6,7 +6,7 @@ SEND:
   mo_type_R:   "60 00 06 28"
   mo_type_Y:   "60 00 06 29"
   mo_vol_lvl:  "60 00 06 58"
-  
+
   fx_sw:        "60 00 03 00"
   fx_type:      "60 00 03 01"
   fx_bank_sel:  "60 00 06 3B"
@@ -14,5 +14,3 @@ SEND:
   fx_type_R:    "60 00 06 2B"
   fx_type_Y:    "60 00 06 2C"
   fx_vol_lvl:   "60 00 06 59"
-
-

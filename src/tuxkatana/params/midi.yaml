@@ -6,7 +6,7 @@ SysEx:
 
   GET: "11"
   SET: "12"
-   
+
   PRESET_1: '10 01 00 00'
   PRESET_2: '10 02 00 00'
   PRESET_3: '10 03 00 00'
@@ -27,7 +27,7 @@ Program_Change:
     CH_3: 2
     CH_4: 3
   PANEL:  4
-  BANK_B: 
+  BANK_B:
     CH_1: 5
     CH_2: 6
     CH_3: 7
@@ -84,4 +84,3 @@ Control_Change:
 #  Expr_FS_Multi:
 #    start:  0x00
 #    end:    0x7F
-

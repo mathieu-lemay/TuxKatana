@@ -105,4 +105,3 @@ class SysEx(MIDIBytes):
         model = [0,0,0, data[1]]
         version = data[2]
         return MIDIBytes(manufacturer) + MIDIBytes(device) + MIDIBytes(model)
-

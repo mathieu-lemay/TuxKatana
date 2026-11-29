@@ -71,4 +71,3 @@ class Dc30(Effect, Gtk.Box):
 
         self.dc_volm = Slider( "Volume", "normal", self, "dc_volm_lvl" )
         box.append(self.dc_volm)
-

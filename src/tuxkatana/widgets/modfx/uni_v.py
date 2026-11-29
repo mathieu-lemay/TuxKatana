@@ -24,7 +24,7 @@ class UniV(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-    
+
         box = BoxInner("Uni-V")
         self.append(box)
 
@@ -39,4 +39,3 @@ class UniV(Effect, Gtk.Box):
 
         self.uv_levl = Slider( "Level", "normal", self, "uv_levl_lvl" )
         box.append(self.uv_levl)
-

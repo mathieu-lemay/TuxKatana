@@ -19,7 +19,7 @@ class Preset(GObject.GObject, TSLParser):
         #     self.load("James_Ryan_multi_read.tsl")
 
 
- 
+
 #class Preset(TSLFile, GObject.GObject):
 #    def __init__(self, ctrl):
 #        super().__init__(ctrl)
@@ -27,7 +27,7 @@ class Preset(GObject.GObject, TSLParser):
 
 #    def set_list_presets(self):
 #        log.debug("--")
- 
+
 #        #self.tsl = TSLFile(device)
 
 #    def gen(self):

@@ -30,7 +30,7 @@ class ComboStore(Gtk.ComboBox):
             self.prop_idx, self, "active",
             GObject.BindingFlags.SYNC_CREATE |
             GObject.BindingFlags.BIDIRECTIONAL)
-       
+
         self.type_id = self.parent.connect("notify::" + self.prop,
                            self.on_type_change)
     def on_type_change(self, obj, pspec):
@@ -50,4 +50,3 @@ class ComboStore(Gtk.ComboBox):
         if val != current:
             addr = self.parent.mapping[pprop]
             self.parent.direct_mry(addr, val)
-

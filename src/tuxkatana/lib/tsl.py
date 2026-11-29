@@ -102,5 +102,3 @@ class TSLParser:#(GObject.GObject):
         with open(file_path, 'w') as f:
             json.dump(self.generate(), f)
         log.info(f"Preset saved to: {file_path}")
-
-

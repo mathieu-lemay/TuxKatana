@@ -1,8 +1,8 @@
 TuxKatana
  ├── MainWindow
  │    ├── Settings            # TabPage ╕
- │    │     ├── Presets             # Presets Tab  
- │    │     ├── Amplifier(Effect)    
+ │    │     ├── Presets             # Presets Tab
+ │    │     ├── Amplifier(Effect)
  │    │     ├── Booster(Effect)
  │    │     ├── Mod(Effect)
  │    │     ├── Fx(Effect)          # Mod Copy
@@ -17,7 +17,7 @@ TuxKatana
       ├── Port                      # Midi Comm
       ├── SysEx(MIDIBytes)          # SysEx Message
       ├── Memory                    # Amp Mry Dump
-      └── Presets                   
+      └── Presets
 
 ####################################################
   ┌────────┐

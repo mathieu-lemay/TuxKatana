@@ -27,7 +27,7 @@ class Compressor(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-        
+
         box_co = BoxInner("Compressor")
         self.types_list = ComboStore( self, self.types, 'co_type_idx')
         box_co.append(self.types_list)
@@ -47,5 +47,3 @@ class Compressor(Effect, Gtk.Box):
 
         self.append(box_co)
         self.append(box_lvl)
-
-

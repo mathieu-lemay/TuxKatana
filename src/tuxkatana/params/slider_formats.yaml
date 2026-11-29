@@ -86,7 +86,7 @@ mid_q:
   vmax: 5
   valmin: 0.5
   valmax: 16
-      
+
 gain:
   vmin: 0
   vmax: 40      # '28'

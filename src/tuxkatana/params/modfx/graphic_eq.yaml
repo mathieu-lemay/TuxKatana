@@ -11,4 +11,3 @@ SEND:
   ge_8kh_lvl:   "60 00 01 29" # ""
   ge_16kh_lvl:  "60 00 01 2A" # ""
   ge_lev_lvl:   "60 00 01 2B" # Level
-

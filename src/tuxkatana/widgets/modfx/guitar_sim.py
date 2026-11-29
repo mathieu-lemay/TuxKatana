@@ -27,7 +27,7 @@ class GuitarSim(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
- 
+
         box_gs = BoxInner("Guitar Sim")
         self.types_list = ComboStore( self, self.types, "gs_type_idx")
         box_gs.append(self.types_list)
@@ -45,5 +45,3 @@ class GuitarSim(Effect, Gtk.Box):
         box_gs.append(self.eff_lvl)
 
         self.append(box_gs)
-
-

@@ -21,4 +21,3 @@ SEND:
   pe_hico_lvl:  "60 00 01 35" # High Cut Off
         # 00>0e=630Hz>12.5kHz
   pe_lev_lvl:  "60 00 01 36"
-

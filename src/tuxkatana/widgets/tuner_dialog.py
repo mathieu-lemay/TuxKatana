@@ -17,11 +17,11 @@ WINDOW_SIZE = 8192
 BLOCKSIZE = 1024
 HOP_TIME = 0.04
 RMS_THRESHOLD = 1e-4
-SMOOTH_ALPHA = 0.6 
+SMOOTH_ALPHA = 0.6
 BAR_SPAN = 10.0
 BAR_WIDTH = 24
 YIN_THRESHOLD = 0.1
-TARGET_FREQS = { 
+TARGET_FREQS = {
     'E₂': 82.41, 'A₂': 110.00, 'D₃': 146.83,
     'G₃': 196.00, 'B₃': 246.94, 'E₄': 329.63
 }
@@ -184,5 +184,3 @@ class TunerDialog(Tuner, Gtk.Dialog):
                 time.sleep(0.05)
                 return idx
         raise RuntimeError("Katana sound device not found")
-
-

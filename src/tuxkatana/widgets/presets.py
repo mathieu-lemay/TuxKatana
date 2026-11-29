@@ -100,5 +100,3 @@ class PresetsPage(Gtk.Box):
             "label",
             GObject.BindingFlags.SYNC_CREATE
         )
-
-

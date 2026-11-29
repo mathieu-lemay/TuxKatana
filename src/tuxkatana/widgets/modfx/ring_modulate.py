@@ -48,5 +48,3 @@ class RingModulate(Effect, Gtk.Box):
 
         self.rm_dmix = Slider( "Direct Mix", "normal", self, "rm_dmix_lvl" )
         box.append(self.rm_dmix)
-
-

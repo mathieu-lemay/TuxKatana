@@ -22,5 +22,3 @@ class BoxInner(Gtk.Box):
         if h_box:
             self.h_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
             self.append(self.h_box)
-
-

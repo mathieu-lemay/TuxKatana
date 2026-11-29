@@ -8,4 +8,3 @@ SEND:
                 # 00>0a=0Hz>800Hz
   fl_eff_lvl:   "60 00 02 11" # Effect
   fl_dmix_lvl:  "60 00 02 12" # Direct Mix
-

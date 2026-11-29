@@ -43,4 +43,3 @@ class PedalBend(Effect, Gtk.Box):
 
         self.pb_dmix = Slider( "Direct Mix", "normal", self, "pb_dmix_lvl" )
         box.append(self.pb_dmix)
-

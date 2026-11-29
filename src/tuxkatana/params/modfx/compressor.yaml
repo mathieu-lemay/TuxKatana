@@ -6,7 +6,7 @@ SEND:
   co_tone_lvl:  "60 00 01 19" # Tone
   co_eff_lvl:   "60 00 01 1A" # Effect
   # co_dmix_lvl:  "60 00 06 59" # Direct Mix
-  
+
 Types:
   "Boss CS-3":        '00'
   "Hi Band":          '01'
@@ -15,5 +15,3 @@ Types:
   "Orange Squeezer":  '04'
   "Fat":              '05'
   "Mild":             '06'
-
-

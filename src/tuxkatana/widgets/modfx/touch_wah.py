@@ -28,7 +28,7 @@ class TouchWah(Effect, Gtk.Box):
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
         self.parent_prefix = pprefx
-        
+
         box_eff = BoxInner("Effect")
         self.filter_sw = Toggle("Low/Pass Band")
         self.bind_property(
@@ -66,4 +66,3 @@ class TouchWah(Effect, Gtk.Box):
         self.append(box_eff)
         self.append(box_tw)
         self.append(box_lvl)
-

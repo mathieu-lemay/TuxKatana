@@ -35,7 +35,7 @@ class Slicer(Effect, Gtk.Box):
         self.patterns=bidict()
         for i in range (20):
             self.patterns[f"P{i+1}"] = MIDIBytes(i).str
-    
+
         self.pattern_list = ComboStore( self, self.patterns, "sl_pattern_idx")
         self.append(self.pattern_list)
 

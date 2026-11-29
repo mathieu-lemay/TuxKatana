@@ -25,7 +25,7 @@ class KatanaPort:
             self.has_device = True
             for i, port in enumerate(self.ports):
                 log.info(f"{i}: {port}")
- 
+
     def select( self, port_index ):
         self.index= port_index
         log.info(f"Selected Port: {self.ports[port_index]}")
@@ -55,4 +55,3 @@ class KatanaPort:
         if hasattr(self, 'input'):
             self.input.close()
         log.info("MIDI connection closed")
-

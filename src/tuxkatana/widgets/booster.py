@@ -39,7 +39,7 @@ class Booster(Effect, Gtk.Box):
         super().__init__(ctrl, self.mapping)
         self.set_orientation(Gtk.Orientation.VERTICAL)
         self.set_spacing(6)
-        
+
         banks = {"GREEN":'1', "RED":'2', "YELLOW":'3'}
         self.bank_select = Bank("BOOSTER", banks)
         self.bank_select.buttons[0].set_status_id(1)
@@ -52,7 +52,7 @@ class Booster(Effect, Gtk.Box):
             GObject.BindingFlags.SYNC_CREATE )
 
         box_sel = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=3)
-        
+
         self.store = ComboStore( self, self.types, 'bo_type_idx')
         box_sel.append(self.store)
 
@@ -74,7 +74,7 @@ class Booster(Effect, Gtk.Box):
 
         self.append(box_drv)
 
-        box_lvl = BoxInner("Level") 
+        box_lvl = BoxInner("Level")
         self.effect_lvl = Slider( "Effect", "normal", self, "bo_eff_lvl" )
         box_lvl.append(self.effect_lvl)
 
@@ -90,9 +90,7 @@ class Booster(Effect, Gtk.Box):
 
         self.solo_sw = Toggle("SOLO")
         self.bind_property(
-            "bo_solo_sw", self.solo_sw, "active", 
+            "bo_solo_sw", self.solo_sw, "active",
             GObject.BindingFlags.SYNC_CREATE |\
             GObject.BindingFlags.BIDIRECTIONAL )
         box_solo.append(self.solo_sw)
-
-
