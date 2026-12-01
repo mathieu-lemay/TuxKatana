@@ -4,16 +4,16 @@ from importlib.resources import files
 
 import gi
 import structlog
-from acidrain_logging import configure_logger, LogConfig, OutputFormat
+from acidrain_logging import LogConfig, OutputFormat, configure_logger
 from ruamel.yaml import YAML
 from structlog.stdlib import BoundLogger
 
 import tuxkatana
 from tuxkatana.lib import Controller
-from tuxkatana.widgets import Switcher, Settings, ConnectWait
+from tuxkatana.widgets import ConnectWait, Settings, Switcher
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GLib, Gdk, GObject
+from gi.repository import Gdk, GLib, GObject, Gtk
 
 yaml = YAML(typ="safe")
 log: BoundLogger = structlog.get_logger()

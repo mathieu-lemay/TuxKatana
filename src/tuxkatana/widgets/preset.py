@@ -1,19 +1,18 @@
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # GLib, Gdk, GObject
+# from lib.preset import Preset
 import os
+
+import structlog
+from gi.repository import Gtk  # GLib, Gdk, GObject
+from structlog.stdlib import BoundLogger
+
+from tuxkatana.lib.tsl import TSLParser
 
 from .box_inner import BoxInner
 from .file_chooser import FileChooser
 
-from tuxkatana.lib.tsl import TSLParser
-# from lib.preset import Preset
-
-import logging
-
-import structlog
-from structlog.stdlib import BoundLogger
 log: BoundLogger = structlog.get_logger()
 
 

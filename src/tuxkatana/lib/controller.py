@@ -1,18 +1,18 @@
-from queue import Queue, Empty
+from queue import Empty, Queue
 from threading import Thread
 from time import sleep
 
 import mido
 import structlog
-from gi.repository import GLib, GObject
-from gi.repository import Gio
+from gi.repository import Gio, GLib, GObject
 from ruamel.yaml import YAML
 from structlog.stdlib import BoundLogger
 
 from tuxkatana.lib.preset import Preset
+
 from .config import params_dir
 from .memory import Memory
-from .midi_bytes import MIDIBytes, Address
+from .midi_bytes import Address, MIDIBytes
 from .midi_port import KatanaPort
 from .sysex import SysEx
 

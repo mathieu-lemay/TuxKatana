@@ -1,7 +1,6 @@
-import logging
-
 import structlog
 from structlog.stdlib import BoundLogger
+
 log: BoundLogger = structlog.get_logger()
 
 from .midi_bytes import MIDIBytes

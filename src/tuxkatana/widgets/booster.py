@@ -1,20 +1,20 @@
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GObject
-
-from .slider import Slider
-from .bank import Bank
-from .toggle import Toggle
-from .box_inner import BoxInner
-from .combo_store import ComboStore
-from tuxkatana.lib.effect import Effect
-
-from tuxkatana.lib.midi_bytes import MIDIBytes
-import logging
 
 import structlog
+from gi.repository import GObject, Gtk
 from structlog.stdlib import BoundLogger
+
+from tuxkatana.lib.effect import Effect
+from tuxkatana.lib.midi_bytes import MIDIBytes
+
+from .bank import Bank
+from .box_inner import BoxInner
+from .combo_store import ComboStore
+from .slider import Slider
+from .toggle import Toggle
+
 log: BoundLogger = structlog.get_logger()
 
 from tuxkatana.lib.set_mapping import add_properties

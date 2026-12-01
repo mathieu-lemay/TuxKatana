@@ -2,7 +2,7 @@ import structlog
 from gi.repository import GLib, GObject
 from structlog.stdlib import BoundLogger
 
-from .midi_bytes import MIDIBytes, Address
+from .midi_bytes import Address, MIDIBytes
 
 log: BoundLogger = structlog.get_logger()
 

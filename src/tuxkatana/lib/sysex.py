@@ -3,7 +3,7 @@ import structlog
 from mido.messages.messages import SysexData
 from structlog.stdlib import BoundLogger
 
-from .midi_bytes import MIDIBytes, Address
+from .midi_bytes import Address, MIDIBytes
 
 log: BoundLogger = structlog.get_logger()
 
@@ -87,7 +87,7 @@ class SysEx(MIDIBytes):
         body = list(body)
         checksum = body.pop(-1)
         if body[: len(self.header)] == self.header.bytes:
-            body = body[len(self.header):]
+            body = body[len(self.header) :]
         command = body.pop(0)
         return Address(body[:4]), MIDIBytes(body[4:]), checksum
 

@@ -3,18 +3,18 @@ from ruamel.yaml import YAML
 from .config import params_dir
 
 yaml = YAML(typ="rt")
-import os
 
-import logging
 
 import structlog
 from structlog.stdlib import BoundLogger
+
 log: BoundLogger = structlog.get_logger()
 
-from bidict import bidict
-from .midi_bytes import Address
-
 import re
+
+from bidict import bidict
+
+from .midi_bytes import Address
 
 
 def camel_to_snake(name: str) -> str:

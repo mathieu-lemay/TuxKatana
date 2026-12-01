@@ -1,12 +1,12 @@
-import os
 import json
+import os
 
+import structlog
 from ruamel.yaml import YAML
+from structlog.stdlib import BoundLogger
 
 from .config import params_dir
-from .midi_bytes import MIDIBytes, Address
-import structlog
-from structlog.stdlib import BoundLogger
+from .midi_bytes import Address, MIDIBytes
 
 log: BoundLogger = structlog.get_logger()
 yaml = YAML(typ="rt")

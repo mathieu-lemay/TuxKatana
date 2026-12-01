@@ -3,18 +3,17 @@ import gi
 from tuxkatana.lib.config import params_dir
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GObject
+from gi.repository import GObject, Gtk
+from ruamel.yaml import YAML
 
 from tuxkatana.lib.anti_flood import AntiFlood
 
-from ruamel.yaml import YAML
-
 yaml = YAML(typ="rt")
 
-import logging
 
 import structlog
 from structlog.stdlib import BoundLogger
+
 log: BoundLogger = structlog.get_logger()
 
 import math

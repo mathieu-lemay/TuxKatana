@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json
 import sys
-import os
+
 from ruamel.yaml import YAML
 
 yaml = YAML(typ="rt")

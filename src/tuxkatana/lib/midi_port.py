@@ -1,5 +1,4 @@
 import mido
-
 import structlog
 from structlog.stdlib import BoundLogger
 
@@ -22,8 +21,8 @@ class KatanaPort:
     def list(self):
         midi_ports = mido.get_output_names()
         self.ports = [
-                         p for p in midi_ports if "katana" in p.lower() or "boss" in p.lower()
-                     ] or None
+            p for p in midi_ports if "katana" in p.lower() or "boss" in p.lower()
+        ] or None
         if self.ports:
             log.info(f"Available MIDI Ports:")
             self.has_device = True

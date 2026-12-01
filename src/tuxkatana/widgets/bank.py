@@ -5,8 +5,7 @@ from structlog.stdlib import BoundLogger
 from tuxkatana.widgets.toggle import Toggle
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GObject
-
+from gi.repository import GObject, Gtk
 
 log: BoundLogger = structlog.get_logger()
 

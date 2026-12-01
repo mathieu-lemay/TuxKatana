@@ -3,11 +3,12 @@ import structlog
 from structlog.stdlib import BoundLogger
 
 from tuxkatana.lib.config import load_config
+
 from .bank import Bank
 from .toggle import Toggle
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GObject  # GLib, Gdk
+from gi.repository import GObject, Gtk  # GLib, Gdk
 
 log: BoundLogger = structlog.get_logger()
 

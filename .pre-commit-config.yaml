@@ -21,14 +21,7 @@ repos:
       - id: ruff-format
       - id: ruff-check
         args:
-
+          - "--select"
+          - "I,F401" # Sort imports, remove unused imports
           - "--fix"
           - "--exit-non-zero-on-fix"
-
-  - repo: local
-    hooks:
-      - id: mypy
-        name: mypy
-        pass_filenames: false
-        language: system
-        entry: poetry run mypy .

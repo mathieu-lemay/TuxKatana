@@ -1,12 +1,11 @@
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
-
-import logging
 
 import structlog
+from gi.repository import Gtk
 from structlog.stdlib import BoundLogger
+
 log: BoundLogger = structlog.get_logger()
 
 

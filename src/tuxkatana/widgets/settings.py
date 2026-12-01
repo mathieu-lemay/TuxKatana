@@ -14,14 +14,14 @@ dbg = logging.getLogger("debug")
 
 from tuxkatana.widgets.tuner_dialog import *  # s tun_dial
 
-from .presets import PresetsPage
 from .amplifier import Amplifier
 from .booster import Booster
-from .mod_fx import Mod, Fx
-from .reverb import Reverb
+from .debug import Debug
 from .delay import Delay
 from .delay_reverb import DelayReverb
-from .debug import Debug
+from .mod_fx import Fx, Mod
+from .presets import PresetsPage
+from .reverb import Reverb
 
 
 class KS_TabbedPanel(Gtk.Box):
