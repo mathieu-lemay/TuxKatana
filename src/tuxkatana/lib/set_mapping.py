@@ -6,9 +6,10 @@ yaml = YAML(typ="rt")
 import os
 
 import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
 
-log = logging.getLogger(LOGGER_NAME)
+import structlog
+from structlog.stdlib import BoundLogger
+log: BoundLogger = structlog.get_logger()
 
 from bidict import bidict
 from .midi_bytes import Address

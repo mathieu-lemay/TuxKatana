@@ -8,9 +8,10 @@ from tuxkatana.widgets.toggle import Toggle
 from tuxkatana.widgets.box_inner import BoxInner
 
 import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
 
-log = logging.getLogger(LOGGER_NAME)
+import structlog
+from structlog.stdlib import BoundLogger
+log: BoundLogger = structlog.get_logger()
 
 from tuxkatana.lib.effect import Effect
 from tuxkatana.lib.set_mapping import add_properties

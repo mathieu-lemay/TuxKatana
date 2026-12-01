@@ -3,24 +3,20 @@ import argparse
 from importlib.resources import files
 
 import gi
+import structlog
+from acidrain_logging import configure_logger, LogConfig, OutputFormat
+from ruamel.yaml import YAML
+from structlog.stdlib import BoundLogger
 
 import tuxkatana
+from tuxkatana.lib import Controller
+from tuxkatana.widgets import Switcher, Settings, ConnectWait
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Gdk, GObject
 
-from ruamel.yaml import YAML
-
 yaml = YAML(typ="safe")
-
-from tuxkatana.lib import Controller
-
-from tuxkatana.widgets import Switcher, Settings, ConnectWait
-
-import logging
-from tuxkatana.lib.log_setup import setup_logger
-
-log = setup_logger()
+log: BoundLogger = structlog.get_logger()
 
 
 def close(app):
@@ -118,6 +114,8 @@ class TuxKatana(Gtk.Application):
 
 
 def main():
+    configure_logger(LogConfig(output_format=OutputFormat.CONSOLE))
+
     parser = argparse.ArgumentParser()
 
     parser.add_argument("-d", "--debug", action="store_true", help="Debug Mode on")
@@ -125,16 +123,13 @@ def main():
     parser.add_argument("-s", "--sysex", action="store_true", help="Log SysEx messages")
     args, gtk_args = parser.parse_known_args()
     args = parser.parse_args()
-    log_level = logging.DEBUG if args.debug else logging.INFO
-    log_level = log.SYSEX if args.sysex else log_level
-    log.setLevel(log_level)
 
     app = TuxKatana(debug=args.debug)
     try:
         app.run(gtk_args)
     except KeyboardInterrupt:
         log.info("ctrl+c")
-        close()
+        close(app)
 
 
 if __name__ == "__main__":

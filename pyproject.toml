@@ -13,6 +13,7 @@ dependencies = [
     "python-rtmidi>=1.5.8",
     "ruamel-yaml>=0.18.15",
     "sounddevice>=0.5.2",
+    "acidrain-logging @ git+ssh://git@github.com/mathieu-lemay/acidrain-logging.git",
 ]
 
 [project.scripts]

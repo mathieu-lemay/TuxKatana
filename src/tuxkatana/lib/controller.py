@@ -1,28 +1,23 @@
-import mido
-from gi.repository import GLib, GObject, Gio
-
-from ruamel.yaml import YAML
-
-from .config import params_dir
-
-yaml = YAML(typ="rt")
-
-from time import sleep
-from threading import Thread
 from queue import Queue, Empty
+from threading import Thread
+from time import sleep
 
-from .midi_port import KatanaPort
+import mido
+import structlog
+from gi.repository import GLib, GObject
+from gi.repository import Gio
+from ruamel.yaml import YAML
+from structlog.stdlib import BoundLogger
+
 from tuxkatana.lib.preset import Preset
-
-# from .device import Device
-from .midi_bytes import Address, MIDIBytes
-from .sysex import SysEx
+from .config import params_dir
 from .memory import Memory
+from .midi_bytes import MIDIBytes, Address
+from .midi_port import KatanaPort
+from .sysex import SysEx
 
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
-
-log = logging.getLogger(LOGGER_NAME)
+log: BoundLogger = structlog.get_logger()
+yaml = YAML(typ="rt")
 
 
 class Controller(GObject.GObject):
@@ -204,7 +199,7 @@ class Controller(GObject.GObject):
     def wait_msg(self, timeout=0.1):
         msg = self.msg_queue.get(timeout=timeout)
         self.sysex.recvd(msg.data)
-        log.sysex(f"{msg.hex()}")
+        log.debug("sysex: %s", msg.hex())
         return self.sysex
 
     def queue_watcher(self):
@@ -212,7 +207,7 @@ class Controller(GObject.GObject):
             # log.debug("wait queue")
             if not self.pause_queue:
                 msg = self.msg_queue.get(0.1)
-                log.sysex(f"{msg.hex()}")
+                log.debug("sysex: %s", msg.hex())
                 self.sysex.recvd(msg.data)
                 addr, data = self.sysex.addr, self.sysex.data
                 # log.debug(f"{addr}: {data}")

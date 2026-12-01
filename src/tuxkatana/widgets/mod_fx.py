@@ -10,10 +10,9 @@ from .bank import Bank
 from .combo_store import ComboStore
 from tuxkatana.lib.effect import Effect
 
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
-
-log = logging.getLogger(LOGGER_NAME)
+import structlog
+from structlog.stdlib import BoundLogger
+log: BoundLogger = structlog.get_logger()
 
 from tuxkatana.lib.set_mapping import add_properties
 

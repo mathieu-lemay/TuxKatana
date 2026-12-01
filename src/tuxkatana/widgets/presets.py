@@ -1,14 +1,13 @@
 import gi
+import structlog
+from structlog.stdlib import BoundLogger
+
+from .preset import PresetUI
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GObject
 
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
-
-log = logging.getLogger(LOGGER_NAME)
-
-from .preset import PresetUI
+log: BoundLogger = structlog.get_logger()
 
 
 # class PresetEntry(Gtk.Entry):

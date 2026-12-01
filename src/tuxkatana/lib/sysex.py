@@ -1,12 +1,11 @@
+import mido
+import structlog
+from mido.messages.messages import SysexData
+from structlog.stdlib import BoundLogger
+
 from .midi_bytes import MIDIBytes, Address
 
-import mido
-from mido.messages.messages import SysexData
-
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
-
-log = logging.getLogger(LOGGER_NAME)
+log: BoundLogger = structlog.get_logger()
 
 
 class SysEx(MIDIBytes):
@@ -88,7 +87,7 @@ class SysEx(MIDIBytes):
         body = list(body)
         checksum = body.pop(-1)
         if body[: len(self.header)] == self.header.bytes:
-            body = body[len(self.header) :]
+            body = body[len(self.header):]
         command = body.pop(0)
         return Address(body[:4]), MIDIBytes(body[4:]), checksum
 

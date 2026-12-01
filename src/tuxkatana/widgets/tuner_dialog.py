@@ -1,18 +1,17 @@
+import threading
+import time
+from math import isfinite
+
 import gi
+import numpy as np
+import sounddevice as sd
+import structlog
+from structlog.stdlib import BoundLogger
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib  # , Gdk
 
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
-
-log = logging.getLogger(LOGGER_NAME)
-
-from math import isfinite
-import numpy as np
-import sounddevice as sd
-import time
-import threading
+log: BoundLogger = structlog.get_logger()
 
 FS = 44100
 WINDOW_SIZE = 8192
@@ -76,7 +75,7 @@ class Tuner:
             diff_pos = pos_freq - target
             r, g, b = self.rgb_for_diff(diff_pos, span / 2)
             col = self.ansi_truecolor(r, g, b)
-            ch = "◎" if i == center else "▢"  #'-'
+            ch = "◎" if i == center else "▢"  # '-'
             chars.append(f"{col}{ch}</span>")
         cur_pos = int(round((current - low) / rng * (width - 1)))
         cur_pos = max(0, min(width - 1, cur_pos))

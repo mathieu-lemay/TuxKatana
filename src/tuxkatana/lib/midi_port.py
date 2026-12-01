@@ -1,9 +1,9 @@
 import mido
 
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
+import structlog
+from structlog.stdlib import BoundLogger
 
-log = logging.getLogger(LOGGER_NAME)
+log: BoundLogger = structlog.get_logger()
 
 
 class KatanaPort:
@@ -22,8 +22,8 @@ class KatanaPort:
     def list(self):
         midi_ports = mido.get_output_names()
         self.ports = [
-            p for p in midi_ports if "katana" in p.lower() or "boss" in p.lower()
-        ] or None
+                         p for p in midi_ports if "katana" in p.lower() or "boss" in p.lower()
+                     ] or None
         if self.ports:
             log.info(f"Available MIDI Ports:")
             self.has_device = True

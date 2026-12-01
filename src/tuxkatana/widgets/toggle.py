@@ -1,12 +1,11 @@
 import gi
+import structlog
+from structlog.stdlib import BoundLogger
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, GObject  # , GLib, Gdk
+from gi.repository import Gtk, GObject
 
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
-
-log = logging.getLogger(LOGGER_NAME)
+log: BoundLogger = structlog.get_logger()
 
 dots = ["⚫", "🟢", "🔴", "🟡"]
 

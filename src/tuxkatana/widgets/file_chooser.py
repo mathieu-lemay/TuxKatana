@@ -5,9 +5,10 @@ from gi.repository import Gtk, Gio  # GLib, Gdk, GObject
 import os
 
 import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
 
-log = logging.getLogger(LOGGER_NAME)
+import structlog
+from structlog.stdlib import BoundLogger
+log: BoundLogger = structlog.get_logger()
 
 
 class FileChooser(Gtk.FileChooserDialog):

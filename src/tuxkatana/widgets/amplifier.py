@@ -11,9 +11,10 @@ from tuxkatana.lib.effect import Effect
 from tuxkatana.lib.midi_bytes import MIDIBytes
 
 import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
 
-log = logging.getLogger(LOGGER_NAME)
+import structlog
+from structlog.stdlib import BoundLogger
+log: BoundLogger = structlog.get_logger()
 
 from .toggle import Toggle
 

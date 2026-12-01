@@ -1,9 +1,8 @@
+import structlog
 from gi.repository import GLib
+from structlog.stdlib import BoundLogger
 
-import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
-
-log = logging.getLogger(LOGGER_NAME)
+log: BoundLogger = structlog.get_logger()
 
 
 class AntiFlood:

@@ -9,9 +9,10 @@ from tuxkatana.widgets import BoxInner
 from tuxkatana.widgets import ComboStore
 
 import logging
-from tuxkatana.lib.log_setup import LOGGER_NAME
 
-log = logging.getLogger(LOGGER_NAME)
+import structlog
+from structlog.stdlib import BoundLogger
+log: BoundLogger = structlog.get_logger()
 
 from tuxkatana.lib import Effect
 from tuxkatana.lib import add_properties
